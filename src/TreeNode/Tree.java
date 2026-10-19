@@ -1351,6 +1351,30 @@ class Node {
  }
  }
  }
+ class Solution {
+ public List<List<Integer>> combinationSum(int[] candidates, int target) {
+ List<List<Integer>> result = new ArrayList<>();
+ Arrays.sort(candidates);
+ comathe(result, new ArrayList(), candidates, target, 0, 0);
+ return result;
+ }
+
+ public void comathe(List<List<Integer>> result, List<Integer> path, int[] candidates, int target, int sum,
+ int index) {
+ if (sum == target) {
+ result.add(new ArrayList<>(path));
+ return;
+ }
+ for (int i = index; i < candidates.length; i++) {
+ if (sum + candidates[i] > target) {
+ break;
+ }
+ path.add(candidates[i]);
+ comathe(result, path, candidates, target, sum + candidates[i], i);
+ path.remove(path.size() - 1);
+ }
+ }
+ }
  */
 
 
