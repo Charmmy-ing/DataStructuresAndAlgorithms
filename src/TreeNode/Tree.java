@@ -1375,6 +1375,42 @@ class Node {
  }
  }
  }
+ class Solution {
+ List<Integer> path = new ArrayList<>();
+ List<List<Integer>> result = new ArrayList<>();
+ boolean[] tool;
+ int sum;
+
+ public List<List<Integer>> combinationSum2(int[] candidates, int target) {
+ tool = new boolean[candidates.length];
+ Arrays.fill(tool, false);
+ Arrays.sort(candidates);
+ comcon(candidates, target, 0);
+ return result;
+ }
+
+ public void comcon(int[] candidates, int target, int startIndex) {
+ if (sum == target) {
+ result.add(new ArrayList<>(path));
+ return;
+ }
+ for (int i = startIndex; i < candidates.length; i++) {
+ if (sum + candidates[i] > target) {
+ break;
+ }
+ if (i > 0 && candidates[i] == candidates[i - 1] && !tool[i - 1]) {
+ continue;
+ }
+ tool[i] = true;
+ sum += candidates[i];
+ path.add(candidates[i]);
+ comcon(candidates, target, i + 1);
+ tool[i] = false;
+ sum -= candidates[i];
+ path.remove(path.size() - 1);
+ }
+ }
+ }
  */
 
 
