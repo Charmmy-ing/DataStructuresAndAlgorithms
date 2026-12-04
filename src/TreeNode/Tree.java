@@ -1411,6 +1411,51 @@ class Node {
  }
  }
  }
+ import java.util.ArrayList;
+ import java.util.List;
+ import java.util.Scanner;
+
+ public class Main{
+ List<List<Integer>> result=new ArrayList<>();
+ List<Integer> path=new ArrayList<>();
+
+ public void dfs(int[][] graph,int x,int n){
+ if(x==n){
+ result.add(new ArrayList<>(psth));
+ return;
+ }
+ for(int i=1;i<=n;i+=){
+ if(graph[x][i]==1){
+ path.add(i);
+ dfs(graph,i,n);
+ path.remove(path.size()-1);
+ }
+ }
+ }
+ }
+ public void main(String[] args){
+ Scanner scanner=new Scanner(System.in);
+ int n=scanner.nextInt();
+ int m=scanner.nextInt();
+
+ int[][]graph=new int[n+1][n+1];
+ for(int i=0;i<m;i++){
+ int s=scanner.nextInt();
+ int j=scanner.nextInt();
+ graph[s][j]=1;
+ }
+ path.add(1);
+ dfs(graph,1,n);
+ if(result.isEmpty()){
+ System.out.println(-1);
+ }
+ for(List<Integer> pa:result{
+ for(int i=0;i<pa.size()-1;i++){
+ System.out.println(pa.get(i)+" ");
+ }
+ System.out.println(pa.get(pa.size()-1+''))
+ }
+ }
  */
 
 
